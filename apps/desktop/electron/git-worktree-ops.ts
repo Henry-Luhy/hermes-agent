@@ -265,7 +265,7 @@ async function addWorktree(repoPath, options, gitBin) {
       } catch {
         // The fetch isn't mandatory, but it would be nice to do if possible.
         // If it's not possible, just use the local ref of the remote branch.
-        // If it doesn't exist locally, we'll get an error anyways 
+        // If it doesn't exist locally, we'll get an error anyways
       }
     }
 
@@ -371,11 +371,21 @@ async function listBaseBranches(repoPath, gitBin) {
   try {
     const out = await runGit(
       gitBin,
-      ['for-each-ref', '--format=%(refname:short)\t%(committerdate:iso)', '--sort=-committerdate', 'refs/heads', 'refs/remotes'],
+      [
+        'for-each-ref',
+        '--format=%(refname:short)\t%(committerdate:iso)',
+        '--sort=-committerdate',
+        'refs/heads',
+        'refs/remotes'
+      ],
       resolved
     )
 
-    const remoteDefault = await gitLine(gitBin, ['symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD'], resolved)
+    const remoteDefault = await gitLine(
+      gitBin,
+      ['symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD'],
+      resolved
+    )
     const localDefault = await defaultBranch(gitBin, resolved)
 
     return out
